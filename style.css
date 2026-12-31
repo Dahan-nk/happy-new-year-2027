@@ -27,7 +27,9 @@ nav a:hover, nav a.on { color: var(--pink); }
 .scene { position: relative; align-self: stretch; overflow: hidden; }
 .clock { position: absolute; left: 0; bottom: 24%; width: min(62%, 34svh); }
 .clock .hand { position: absolute; inset: 0; transform-origin: 50.15% 75.17%; }
-.girl { position: absolute; right: 0; bottom: 0; width: min(56%, 38svh); aspect-ratio: 360/420; }
+#dial { position: absolute; left: 0; top: 50.4%; width: 100%; aspect-ratio: 1; border-radius: 50%; cursor: grab; touch-action: none; }
+#dial.drag { cursor: grabbing; }
+.girl { pointer-events: none; position: absolute; right: 0; bottom: 0; width: min(56%, 38svh); aspect-ratio: 360/420; }
 .girl img { position: absolute; inset: 0; width: 100%; }
 
 /* ===== PHOTO ALBUMS ===== */

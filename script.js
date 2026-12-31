@@ -5,12 +5,63 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 /* ===== REAL CLOCK + COUNTDOWN ===== */
 const NEW_YEAR = new Date(2027, 0, 1);
 let waiting = Date.now() < NEW_YEAR;
-function tick() {
-  const d = new Date(), m = d.getMinutes() + d.getSeconds() / 60;
+let extra = 0; /* minutes added by turning the hands */
+function clock() {
+  const d = new Date(), t = d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60 + extra;
   /* original drawing: hour hand points to 12, minute hand to 3 */
-  $("#hh").style.transform = `rotate(${(d.getHours() % 12) * 30 + m / 2}deg)`;
-  $("#mh").style.transform = `rotate(${m * 6 - 90}deg)`;
-  const left = Math.ceil((NEW_YEAR - d) / 1000), p = n => String(n).padStart(2, "0");
+  $("#hh").style.transform = `rotate(${t / 2}deg)`;
+  $("#mh").style.transform = `rotate(${t * 6 - 90}deg)`;
+  const m = ((Math.floor(t) % 720) + 720) % 720;
+  $("#dial").setAttribute("aria-valuenow", m);
+  $("#dial").setAttribute("aria-valuetext", `${Math.floor(m / 60) || 12}:${String(m % 60).padStart(2, "0")}`);
+  return t;
+}
+
+/* drag a hand to turn it, the other one follows; 3 seconds after letting go it goes back to the real time */
+let last = null, speed = 0, back;
+const dial = $("#dial");
+const gap = (a, b) => ((a - b) % 360 + 540) % 360 - 180;
+function polar(e) {
+  const r = dial.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+  return { deg: Math.atan2(x, -y) * 180 / Math.PI, far: Math.hypot(x, y) / (r.width / 2) };
+}
+function goBack() {
+  clearTimeout(back);
+  back = setTimeout(function step() {
+    extra = Math.abs(extra) < 0.3 || calm ? 0 : extra * 0.9;
+    clock();
+    if (extra) back = setTimeout(step, 16);
+  }, 3000);
+}
+dial.onpointerdown = e => {
+  const p = polar(e), t = clock();
+  const minute = p.far > 0.62 || Math.abs(gap(p.deg, t * 6)) <= Math.abs(gap(p.deg, t / 2));
+  speed = minute ? 1 / 6 : 2; /* minutes for each degree */
+  last = p.deg;
+  clearTimeout(back);
+  dial.setPointerCapture(e.pointerId);
+  dial.classList.add("drag");
+};
+dial.onpointermove = e => {
+  if (last === null) return;
+  const p = polar(e);
+  extra += gap(p.deg, last) * speed;
+  last = p.deg;
+  clock();
+};
+dial.onpointerup = dial.onpointercancel = () => { last = null; dial.classList.remove("drag"); goBack(); };
+dial.onkeydown = e => {
+  const by = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5 }[e.key];
+  if (!by) return;
+  e.preventDefault();
+  extra += by;
+  clock();
+  goBack();
+};
+
+function tick() {
+  if (last === null) clock();
+  const left = Math.ceil((NEW_YEAR - Date.now()) / 1000), p = n => String(n).padStart(2, "0");
   if (left > 0) $("#count").textContent = `${p(Math.floor(left / 3600))}:${p(Math.floor(left / 60) % 60)}:${p(left % 60)} to go`;
   else {
     $("#count").textContent = "Hello, new year.";
