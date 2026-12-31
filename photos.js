@@ -125,7 +125,7 @@ const BAN_BE = [
       { src: "photos/c23-ziet-8.webp", ten: "Sideways, one more", ngay: "", note: "" },
       { src: "photos/c23-ziet-9.webp", ten: "Smiling right into the camera", ngay: "", note: "" },
     ] },
-    { ten: "Selfies", anh: [
+    { ten: "My Tif", anh: [
       { src: "photos/c23-self-1.webp", ten: "Pouting", ngay: "", note: "" },
       { src: "photos/c23-self-2.webp", ten: "Looking straight at you", ngay: "", note: "" },
       { src: "photos/c23-self-3.webp", ten: "Mid sentence", ngay: "", note: "" },
