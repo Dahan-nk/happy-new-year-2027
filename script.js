@@ -158,6 +158,7 @@ function picture(p, big) {
   i.src = p.src;
   if (!video) i.alt = p.ten;
   else {
+    if (p.poster) i.poster = p.poster;
     i.playsInline = true;
     i.preload = "metadata";
     if (big) i.controls = i.autoplay = true; else i.muted = true;
@@ -201,7 +202,7 @@ function choose(row, items, pick) {
 const chapters = [...new Set(NGUOI_YEU.map(p => p.ngay))].map(name => ({ name, list: NGUOI_YEU.filter(p => p.ngay === name) }));
 choose($("#us .tabs"), chapters, c => show($("#us .grid"), c.list, c.name));
 show($("#flowers .grid"), HOA, "Flowers");
-show($("#family .grid"), GIA_DINH, "Family");
+choose($("#family .tabs"), [{ name: "All of us", list: GIA_DINH }, { name: "The cats", list: MEO }], g => show($("#family .grid"), g.list, g.name));
 function friends(box, s) {
   $(box + " .lead").textContent = s.loi;
   choose($(box + " .tabs"), s.muc.map(m => ({ name: m.ten, list: m.anh })), m => {

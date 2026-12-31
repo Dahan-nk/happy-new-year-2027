@@ -48,6 +48,26 @@ const HOA = [
   { src: "photos/hoa-6.webp", r: 1.0, ten: "Birthday red roses", note: "Happy Birthday!" }
 ];
 
+/* the family cats */
+const MEO = [
+  { src: "photos/meo-1.webp", r: 1.33, ten: "Stripes and a white collar", note: "" },
+  { src: "photos/meo-2.webp", r: 1.78, ten: "What was that?", note: "" },
+  { src: "photos/meo.mp4", poster: "photos/meo-video.webp", r: 1.78, ten: "Playtime", note: "" },
+  { src: "photos/meo-4.webp", r: 1.33, ten: "Dressed up with braids", note: "" },
+  { src: "photos/meo-5.webp", r: 1.33, ten: "Clownfish in disguise", note: "" },
+  { src: "photos/meo-6.webp", r: 1.33, ten: "Not amused", note: "" },
+  { src: "photos/meo-7.webp", r: 1.78, ten: "Posing on the floor", note: "" },
+  { src: "photos/meo-8.webp", r: 0.68, ten: "Excuse me?", note: "" },
+  { src: "photos/meo-9.webp", r: 1.33, ten: "Up close", note: "" },
+  { src: "photos/meo-10.webp", r: 1.33, ten: "Big round eyes", note: "" },
+  { src: "photos/meo-11.webp", r: 1.78, ten: "Chilling on the stairs", note: "" },
+  { src: "photos/meo-12.webp", r: 0.79, ten: "Big yawn", note: "" },
+  { src: "photos/meo-13.webp", r: 1.33, ten: "Still not amused", note: "" },
+  { src: "photos/meo-14.webp", r: 1.78, ten: "Hello, human", note: "" },
+  { src: "photos/meo-15.webp", r: 1.78, ten: "Side eye", note: "" },
+  { src: "photos/meo-16.webp", r: 1.33, ten: "The judge", note: "" }
+];
+
 const GIA_DINH = [
   { src: "photos/nha-1.webp", r: 1.0, ten: "Raincoat squad", ngay: "", note: "" },
   { src: "photos/nha-2.webp", r: 1.0, ten: "Purple and blue, a perfect match", ngay: "", note: "" },
