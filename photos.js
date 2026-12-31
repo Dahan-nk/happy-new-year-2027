@@ -48,6 +48,20 @@ const HOA = [
   { src: "photos/hoa-6.webp", r: 1.0, ten: "Birthday red roses", note: "Happy Birthday!" }
 ];
 
+/* family, Tet 2026 */
+const TET = [
+  { src: "photos/tet-1.webp", r: 1.33, ten: "Hello from Ba Na Hills", note: "" },
+  { src: "photos/tet-2.webp", r: 1.33, ten: "By the old bridge", note: "" },
+  { src: "photos/tet-3.webp", r: 1.33, ten: "Lantern night in Hoi An", note: "" },
+  { src: "photos/tet-4.webp", r: 0.75, ten: "Visiting family", note: "" },
+  { src: "photos/tet-5.webp", r: 0.75, ten: "The whole crew", note: "" },
+  { src: "photos/tet-6.webp", r: 1.33, ten: "Red wall, bright smile", note: "" },
+  { src: "photos/tet-7.webp", r: 1.33, ten: "White ao dai", note: "" },
+  { src: "photos/tet-8.webp", r: 1.33, ten: "Side by side", note: "" },
+  { src: "photos/tet-9.webp", r: 1.33, ten: "By the river", note: "" },
+  { src: "photos/tet-10.webp", r: 1.33, ten: "Under the street light", note: "" }
+];
+
 /* the family cats */
 const MEO = [
   { src: "photos/meo-1.webp", r: 1.33, ten: "Stripes and a white collar", note: "" },
@@ -65,7 +79,22 @@ const MEO = [
   { src: "photos/meo-13.webp", r: 1.33, ten: "Still not amused", note: "" },
   { src: "photos/meo-14.webp", r: 1.78, ten: "Hello, human", note: "" },
   { src: "photos/meo-15.webp", r: 1.78, ten: "Side eye", note: "" },
-  { src: "photos/meo-16.webp", r: 1.33, ten: "The judge", note: "" }
+  { src: "photos/meo-16.webp", r: 1.33, ten: "The judge", note: "" },
+  { src: "photos/meo-17.webp", r: 0.56, ten: "Surprised face", note: "" },
+  { src: "photos/meo-18.webp", r: 1.33, ten: "Two in one bag", note: "" },
+  { src: "photos/meo-19.webp", r: 1.33, ten: "The fluffy one", note: "" },
+  { src: "photos/meo-20.webp", r: 0.56, ten: "Singing out loud", note: "" },
+  { src: "photos/meo-21.webp", r: 0.75, ten: "Sunbathing", note: "" },
+  { src: "photos/meo-22.webp", r: 1.33, ten: "Night ride", note: "" },
+  { src: "photos/meo-23.webp", r: 2.16, ten: "Looking outside", note: "" },
+  { src: "photos/meo-24.webp", r: 0.56, ten: "Wait, what?", note: "" },
+  { src: "photos/meo-25.webp", r: 1.33, ten: "Sleepy wink", note: "" },
+  { src: "photos/meo-26.webp", r: 1.33, ten: "Guarding the porch", note: "" },
+  { src: "photos/meo-27.webp", r: 0.56, ten: "Laughing hard", note: "" },
+  { src: "photos/meo-28.webp", r: 1.33, ten: "Safe in your arms", note: "" },
+  { src: "photos/meo-29.webp", r: 0.56, ten: "Bad joke", note: "" },
+  { src: "photos/meo-30.webp", r: 1.33, ten: "Tiny paw", note: "" },
+  { src: "photos/meo-31.webp", r: 0.56, ten: "Still laughing", note: "" }
 ];
 
 const GIA_DINH = [
