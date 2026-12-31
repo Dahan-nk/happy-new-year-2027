@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Happy New Year 2027</title>
-<link rel="stylesheet" href="style.css?v=e45aa2">
+<link rel="stylesheet" href="style.css?v=139952">
 </head>
 <body>
 
@@ -29,6 +29,8 @@
     <h1>Happy<br>New Year<br>2027</h1>
     <p id="count" role="timer"></p>
   </div>
+  <div class="pin">
+  <div class="bar"><span class="num">00</span><span>Time flies</span></div>
   <div class="scene">
     <div class="clock">
       <img src="img/clock.webp" alt="Pocket watch showing the real time">
@@ -42,6 +44,8 @@
       <img src="img/girl2-head-front.webp" alt="">
       <img src="img/girl2-eyes.webp" alt="">
     </div>
+  </div>
+  <p class="note">Drag the clock hands</p>
   </div>
 </section>
 
@@ -98,22 +102,26 @@
 
 <!-- WISHES -->
 <section id="wishes">
-  <h2>Pick a wish</h2>
-  <div id="stars"></div>
-  <p id="wish" aria-live="polite">Tap any star.</p>
+  <div class="pin">
+    <div class="bar"><span class="num">2027</span><h2>Pick a wish</h2></div>
+    <div id="stars"></div>
+    <p id="wish" aria-live="polite">Tap any star.</p>
+    <p class="note">For you</p>
+  </div>
 </section>
 </main>
 
+<footer><span>Happy New Year 2027</span><a href="#start">Back to top</a></footer>
+
 <!-- PHOTO VIEWER -->
-<dialog id="box" autofocus aria-label="Photo viewer">
+<dialog id="box" class="pin" autofocus aria-label="Photo viewer">
+  <div class="bar"><span id="box-n" class="num"></span><span id="box-t"></span><button id="close">Close</button></div>
   <div id="box-pic"></div>
-  <p id="box-t"></p>
-  <p id="box-p"></p>
-  <div class="row"><button id="prev">Back</button><span id="box-n"></span><button id="next">Next</button><button id="close">Close</button></div>
+  <div class="row"><button id="prev">Back</button><p id="box-p"></p><button id="next">Next</button></div>
 </dialog>
 <canvas id="fx" aria-hidden="true"></canvas>
 
-<script src="photos.js?v=74d005"></script>
-<script src="script.js?v=4dfd62"></script>
+<script src="photos.js?v=b91da8"></script>
+<script src="script.js?v=d955ab"></script>
 </body>
 </html>

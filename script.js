@@ -164,17 +164,27 @@ function picture(p, big) {
   }
   return i;
 }
-function show(grid, list) {
-  grid.className = "grid" + (list.length === 1 ? " one" : list.length <= 6 ? " few" : "");
-  grid.replaceChildren(...list.map((p, n) => {
-    const b = el("button", "card");
-    const media = picture(p);
-    if (media.muted) b.classList.add("video");
-    b.append(media, el("span", "", p.ten));
+/* photo cards in columns: each photo goes to the shortest column (r = height / width) */
+const phone = matchMedia("(max-width: 700px)"), shown = new Map();
+function show(grid, list, tag) {
+  shown.set(grid, [list, tag]);
+  const count = Math.min(list.length, phone.matches ? 2 : list.length <= 6 ? 3 : 4);
+  const cols = Array.from({ length: count }, (_, k) => ({ box: el("div"), late: k % 2 * 0.2, high: 0 }));
+  list.forEach((p, n) => {
+    const b = el("button", "card pin"), bar = el("span", "bar"), media = picture(p);
+    bar.append(el("span", "num", String(n + 1).padStart(2, "0")), el("span", "", p.ten));
+    media.style.aspectRatio = `1 / ${p.r || 1.3}`;
+    b.append(bar, media, el("span", "note", media.muted ? "Play video" : tag));
     b.onclick = () => { play.open(); openBox(list, n); };
-    return b;
-  }));
+    const col = cols.reduce((a, c) => c.high < a.high - 0.01 ? c : a);
+    col.box.append(b);
+    if (!col.high) col.high = col.late;
+    col.high += (p.r || 1.3) + 0.4;
+  });
+  grid.classList.toggle("one", count === 1);
+  grid.replaceChildren(...cols.map(c => c.box));
 }
+phone.addEventListener("change", () => shown.forEach(([list, tag], grid) => show(grid, list, tag)));
 /* a row of buttons where one is selected; opens the first one */
 function choose(row, items, pick) {
   row.replaceChildren(...items.map(it => {
@@ -189,13 +199,13 @@ function choose(row, items, pick) {
   row.firstChild.onclick();
 }
 const chapters = [...new Set(NGUOI_YEU.map(p => p.ngay))].map(name => ({ name, list: NGUOI_YEU.filter(p => p.ngay === name) }));
-choose($("#us .tabs"), chapters, c => show($("#us .grid"), c.list));
-show($("#flowers .grid"), HOA);
-show($("#family .grid"), GIA_DINH);
+choose($("#us .tabs"), chapters, c => show($("#us .grid"), c.list, c.name));
+show($("#flowers .grid"), HOA, "Flowers");
+show($("#family .grid"), GIA_DINH, "Family");
 function friends(box, s) {
   $(box + " .lead").textContent = s.loi;
   choose($(box + " .tabs"), s.muc.map(m => ({ name: m.ten, list: m.anh })), m => {
-    show($(box + " .grid"), m.list);
+    show($(box + " .grid"), m.list, m.name);
   });
 }
 /* the first group is the besties, the rest are the RMIT sems */
@@ -254,7 +264,7 @@ let bits = [], running = false;
 function burst(x, y, n) {
   if (calm) return;
   if (!running) { cv.width = innerWidth; cv.height = innerHeight; }
-  const colors = ["#f94ea9", "#e7f069", "#fff0d8", "#70b9f5", "#ffd97a"];
+  const colors = ["#e8659f", "#f6b9d3", "#ffffff", "#2e1517", "#ffd97a"];
   for (let i = 0; i < n; i++) {
     const a = Math.random() * 6.28, v = 2 + Math.random() * 7;
     bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2, s: 4 + Math.random() * 9, r: a, t: 1, c: colors[i % 5] });
