@@ -165,7 +165,7 @@ function picture(p, big) {
   return i;
 }
 function show(grid, list) {
-  grid.className = "grid" + (list.length === 1 ? " one" : list.length < 6 ? " few" : "");
+  grid.className = "grid" + (list.length === 1 ? " one" : list.length <= 6 ? " few" : "");
   grid.replaceChildren(...list.map((p, n) => {
     const b = el("button", "card");
     const media = picture(p);
@@ -190,6 +190,7 @@ function choose(row, items, pick) {
 }
 const chapters = [...new Set(NGUOI_YEU.map(p => p.ngay))].map(name => ({ name, list: NGUOI_YEU.filter(p => p.ngay === name) }));
 choose($("#us .tabs"), chapters, c => show($("#us .grid"), c.list));
+show($("#flowers .grid"), HOA);
 show($("#family .grid"), GIA_DINH);
 function friends(box, s) {
   $(box + " .lead").textContent = s.loi;

@@ -38,6 +38,16 @@ const NGUOI_YEU = [
   { src: "photos/yeu-32.webp", ten: "Night out", ngay: "Way too close", note: "" },
 ];
 
+/* flowers from partner */
+const HOA = [
+  { src: "photos/hoa-1.webp", ten: "Purple bouquet", note: "\"Happy October 20th, be joyful and happy!\"" },
+  { src: "photos/hoa-2.webp", ten: "Purple, up close", note: "" },
+  { src: "photos/hoa-3.webp", ten: "Happy Anniversary", note: "A little bear made of flowers." },
+  { src: "photos/hoa-4.webp", ten: "The bear bouquet", note: "" },
+  { src: "photos/hoa-5.webp", ten: "Pink roses and blue hydrangeas", note: "" },
+  { src: "photos/hoa-6.webp", ten: "Birthday red roses", note: "Happy Birthday!" }
+];
+
 const GIA_DINH = [
   { src: "photos/nha-1.webp", ten: "Raincoat squad", ngay: "", note: "" },
   { src: "photos/nha-2.webp", ten: "Purple and blue, a perfect match", ngay: "", note: "" },
