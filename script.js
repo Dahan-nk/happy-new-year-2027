@@ -244,6 +244,7 @@ function friends(box, s) {
 /* the first group is the besties, the rest are the RMIT sems */
 friends("#besties", BAN_BE[0]);
 choose($("#rmit .sets"), BAN_BE.slice(1).map(s => ({ name: s.sem, s })), ({ s }) => friends("#rmit", s));
+friends("#more", KHAC);
 $("#love").onclick = () => {
   play.love();
   const q = $("#love").getBoundingClientRect();

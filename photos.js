@@ -453,3 +453,50 @@ const DIEU_UOC = [
   "More sleep, fewer deadlines.",
   "Next New Year's Eve, right here, with everyone.",
 ];
+
+/* other friends, shown after RMIT */
+const KHAC = { loi: "Beach days, morning runs, weddings and naps. Thank you for being there.", muc: [
+  { ten: "By the sea", anh: [
+    { src: "photos/khac-5.webp", r: 0.75, ten: "Peace from the beach", ngay: "", note: "" },
+    { src: "photos/khac-15.webp", r: 0.56, ten: "Hair in the sun", ngay: "", note: "" },
+    { src: "photos/khac-16.webp", r: 0.56, ten: "Beach squad", ngay: "", note: "" },
+    { src: "photos/khac-4.webp", r: 1.33, ten: "Red shirt, red bike", ngay: "", note: "" },
+    { src: "photos/khac-3.webp", r: 1.33, ten: "Past the lighthouse", ngay: "", note: "" },
+  ] },
+  { ten: "Picnic at dusk", anh: [
+    { src: "photos/khac-7.webp", r: 1.33, ten: "City lights coming on", ngay: "", note: "" },
+    { src: "photos/khac-6.webp", r: 1.33, ten: "Everyone looking away", ngay: "", note: "" },
+  ] },
+  { ten: "Run and gym club", anh: [
+    { src: "photos/khac-11.webp", r: 1.33, ten: "After the run", ngay: "", note: "" },
+    { src: "photos/khac-10.webp", r: 1.33, ten: "Run crew", ngay: "", note: "" },
+    { src: "photos/khac-13.webp", r: 1.33, ten: "Five at the finish", ngay: "", note: "" },
+    { src: "photos/khac-12.webp", r: 1.33, ten: "Rest on the grass", ngay: "", note: "" },
+    { src: "photos/khac-21.webp", r: 1.33, ten: "Flex check", ngay: "", note: "" },
+    { src: "photos/khac-17.webp", r: 0.75, ten: "Thumbs up", ngay: "", note: "" },
+    { src: "photos/khac-18.webp", r: 0.75, ten: "Noodles after sport", ngay: "", note: "" },
+  ] },
+  { ten: "Cabin in the trees", anh: [
+    { src: "photos/khac-8.webp", r: 0.75, ten: "Story time", ngay: "", note: "" },
+    { src: "photos/khac-9.webp", r: 0.75, ten: "Across the counter", ngay: "", note: "" },
+    { src: "photos/khac-19.webp", r: 0.75, ten: "Basket of persimmons", ngay: "", note: "" },
+    { src: "photos/khac-20.webp", r: 0.75, ten: "Listening closely", ngay: "", note: "" },
+  ] },
+  { ten: "Caught off guard", anh: [
+    { src: "photos/khac-1.webp", r: 1.00, ten: "Phone as an eye mask", ngay: "", note: "" },
+    { src: "photos/khac-2.webp", r: 1.00, ten: "Out cold", ngay: "", note: "" },
+    { src: "photos/khac-25.webp", r: 1.33, ten: "Floor time", ngay: "", note: "" },
+    { src: "photos/khac-24.webp", r: 1.33, ten: "Deep in thought", ngay: "", note: "" },
+  ] },
+  { ten: "Dressed up", anh: [
+    { src: "photos/khac-23.webp", r: 1.26, ten: "Three at the wedding", ngay: "", note: "" },
+    { src: "photos/khac-22.webp", r: 1.49, ten: "One more pose", ngay: "", note: "" },
+  ] },
+  { ten: "Good company", anh: [
+    { src: "photos/khac-14.webp", r: 0.75, ten: "Hotpot table", ngay: "", note: "" },
+    { src: "photos/khac-27.webp", r: 0.75, ten: "Noodles and finger hearts", ngay: "", note: "" },
+    { src: "photos/khac-26.webp", r: 0.75, ten: "Mouth full", ngay: "", note: "" },
+    { src: "photos/khac-28.webp", r: 0.75, ten: "One more try", ngay: "", note: "" },
+    { src: "photos/khac-29.webp", r: 0.75, ten: "Hugs outside", ngay: "", note: "" },
+  ] },
+] };

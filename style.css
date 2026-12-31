@@ -96,6 +96,11 @@ dialog::backdrop { background: #2e1517d9; }
 #box-p { flex: 1; text-align: center; }
 #fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 30; }
 
+/* ===== MORE FRIENDS ===== */
+#more h2 { max-width: 18em; margin-inline: auto; text-wrap: balance; font-size: clamp(32px, 4.2vw, 56px); }
+#ps { max-width: 620px; margin: 56px auto 0; }
+#ps p { padding: 24px; font-size: 22px; line-height: 1.45; text-align: center; text-wrap: pretty; }
+
 /* ===== FOOTER ===== */
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 12px var(--pad); background: var(--brown); color: var(--light-pink); letter-spacing: .1em; }
 footer a { color: inherit; }
