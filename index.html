@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Happy New Year 2027</title>
-<link rel="stylesheet" href="style.css?v=139952">
+<link rel="stylesheet" href="style.css?v=bbc908">
 </head>
 <body>
 
@@ -20,7 +20,7 @@
     <a href="#goodbye">Goodbye 2026</a>
     <a href="#wishes">Wishes</a>
   </nav>
-  <button id="sound">Sound on</button>
+  <div id="audio"><button id="music">Music off</button><button id="sound">Sound on</button></div>
 </header>
 
 <main>
@@ -121,7 +121,7 @@
 </section>
 </main>
 
-<footer><span>Happy New Year 2027</span><a href="#start">Back to top</a></footer>
+<footer><span>Happy New Year 2027</span><span>Music: <a href="https://pixabay.com/music/traditional-jazz-jazz-jazz-music-650014/" target="_blank" rel="noopener">Jazz Jazz Music by AndriiH, Pixabay</a></span><a href="#start">Back to top</a></footer>
 
 <!-- PHOTO VIEWER -->
 <dialog id="box" class="pin" autofocus aria-label="Photo viewer">
@@ -129,9 +129,10 @@
   <div id="box-pic"></div>
   <div class="row"><button id="prev">Back</button><p id="box-p"></p><button id="next">Next</button></div>
 </dialog>
+<audio id="theme" src="sound/theme.mp3" loop preload="none"></audio>
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <script src="photos.js?v=4538c6"></script>
-<script src="script.js?v=40a0de"></script>
+<script src="script.js?v=8926a3"></script>
 </body>
 </html>

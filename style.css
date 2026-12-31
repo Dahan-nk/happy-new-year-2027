@@ -27,8 +27,9 @@ header { position: sticky; top: 0; z-index: 10; background: var(--cream); border
 nav { display: flex; gap: clamp(16px, 2.6vw, 32px); padding: 0 var(--pad); overflow-x: auto; scrollbar-width: none; }
 nav a { flex: none; line-height: 48px; color: var(--brown); text-decoration: none; }
 nav a:hover, nav a.on { box-shadow: inset 0 -6px 0 var(--pink); }
-#sound { flex: none; margin-left: auto; padding: 0 var(--pad) 0 16px; min-height: 48px; }
-#sound:hover { text-decoration: underline; }
+#audio { flex: none; display: flex; margin-left: auto; padding: 0 calc(var(--pad) - 8px) 0 8px; }
+#audio button { padding: 0 8px; min-height: 48px; }
+#audio button:hover { text-decoration: underline; }
 
 /* ===== START ===== */
 #start { min-height: calc(100svh - 52px); display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: clamp(24px, 4vw, 64px); padding: 32px var(--pad) 48px; }
@@ -96,7 +97,7 @@ dialog::backdrop { background: #2e1517d9; }
 #fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 30; }
 
 /* ===== FOOTER ===== */
-footer { display: flex; justify-content: space-between; gap: 16px; padding: 12px var(--pad); background: var(--brown); color: var(--light-pink); letter-spacing: .1em; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 12px var(--pad); background: var(--brown); color: var(--light-pink); letter-spacing: .1em; }
 footer a { color: inherit; }
 
 /* ===== PHONE ===== */

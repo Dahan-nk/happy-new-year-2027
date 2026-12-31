@@ -2,7 +2,7 @@ const $ = s => document.querySelector(s);
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 
-/* ===== SOUNDS (made by the browser, no files, no music) ===== */
+/* ===== SOUNDS (made by the browser, no files) ===== */
 let ac = null, sound = true;
 try { sound = localStorage.getItem("sound") !== "off"; } catch (e) {}
 /* the browser only allows sound after a first click, tap or key */
@@ -73,6 +73,34 @@ $("#sound").onclick = () => {
   play.tap();
 };
 showSound();
+
+/* ===== THEME MUSIC ===== */
+const theme = $("#theme");
+let music = true;
+try { music = localStorage.getItem("music") !== "off"; } catch (e) {}
+/* the browser blocks music until the first click, so it starts there */
+function startMusic(e) {
+  if (!music || !theme.paused || document.hidden) return;
+  if (e && e.target.closest && e.target.closest("#music")) return; /* the button handles itself */
+  if ($("#box video")) return; /* let the video be heard */
+  theme.play().catch(() => {});
+}
+for (const t of ["pointerdown", "click", "keydown"]) addEventListener(t, startMusic, true);
+theme.onplay = theme.onpause = () => {
+  $("#music").textContent = theme.paused ? "Music off" : "Music on";
+  $("#music").setAttribute("aria-pressed", !theme.paused);
+};
+theme.onpause();
+$("#music").onclick = () => {
+  music = theme.paused;
+  try { localStorage.setItem("music", music ? "on" : "off"); } catch (e) {}
+  if (music) startMusic(); else theme.pause();
+  play.tap();
+};
+/* quiet while a video plays in the viewer or the page is hidden */
+addEventListener("play", e => { if (e.target.closest("#box")) theme.pause(); }, true);
+$("#box").addEventListener("close", () => setTimeout(startMusic));
+document.addEventListener("visibilitychange", () => { if (document.hidden) theme.pause(); else startMusic(); });
 document.querySelectorAll("nav a").forEach(a => a.addEventListener("click", play.tap));
 
 /* ===== REAL CLOCK + COUNTDOWN ===== */
