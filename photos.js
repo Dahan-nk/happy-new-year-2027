@@ -3,6 +3,28 @@
    ten : title    ngay: date, place or chapter    note: a few lines about it
    NGUOI_YEU = partner, GIA_DINH = family, BAN_BE = friends, DIEU_UOC = wishes */
 
+/* me */
+const ME = [
+  { src: "photos/me-1.webp", r: 1.50, ten: "Ao dai and a paper fan", note: "" },
+  { src: "photos/me-2.webp", r: 1.50, ten: "On the way", note: "" },
+  { src: "photos/me-3.webp", r: 1.50, ten: "River breeze", note: "" },
+  { src: "photos/me-4.webp", r: 1.00, ten: "Golden hour", note: "" },
+  { src: "photos/me-5.webp", r: 1.50, ten: "Looking back", note: "" },
+  { src: "photos/me-6.webp", r: 1.50, ten: "Quiet corner", note: "" },
+  { src: "photos/me-7.webp", r: 0.67, ten: "Peace", note: "" },
+  { src: "photos/me-8.webp", r: 1.50, ten: "Under warm lights", note: "" },
+  { src: "photos/me-9.webp", r: 0.67, ten: "By the water", note: "" },
+  { src: "photos/me-10.webp", r: 1.50, ten: "A little daydream", note: "" },
+  { src: "photos/me-11.webp", r: 1.33, ten: "New year, old door", note: "" },
+  { src: "photos/me-12.webp", r: 1.50, ten: "Fan up", note: "" },
+  { src: "photos/me-13.webp", r: 1.50, ten: "Balcony light", note: "" },
+  { src: "photos/me-14.webp", r: 1.50, ten: "Spotlight", note: "" },
+  { src: "photos/me-15.webp", r: 1.50, ten: "Afternoon cafe", note: "" },
+  { src: "photos/me-16.webp", r: 1.50, ten: "Wooden fan", note: "" },
+  { src: "photos/me-17.webp", r: 1.50, ten: "Green table", note: "" },
+  { src: "photos/me-18.webp", r: 1.50, ten: "Just sitting", note: "" }
+];
+
 const NGUOI_YEU = [
   { src: "photos/yeu-1.webp", r: 1.33, ten: "Side by side", ngay: "Flower day", note: "", pos: "50% 25%" },
   { src: "photos/yeu-2.webp", r: 1.33, ten: "One little kiss", ngay: "Flower day", note: "", pos: "50% 40%" },
