@@ -155,14 +155,17 @@ function tick() {
 /* a photo, or a video when the file is .mp4 (big = inside the viewer) */
 function picture(p, big) {
   const video = /\.mp4$|^data:video/.test(p.src), i = el(video ? "video" : "img");
-  i.src = p.src;
-  if (!video) i.alt = p.ten;
+  if (!video) {
+    i.alt = p.ten;
+    if (!big) i.loading = "lazy"; /* before src, or it loads at once */
+  }
   else {
     if (p.poster) i.poster = p.poster;
     i.playsInline = true;
     i.preload = "metadata";
     if (big) i.controls = i.autoplay = true; else i.muted = true;
   }
+  i.src = p.src;
   return i;
 }
 /* photo cards in columns: each photo goes to the shortest column (r = height / width) */
@@ -201,7 +204,7 @@ function choose(row, items, pick) {
 }
 const chapters = [...new Set(NGUOI_YEU.map(p => p.ngay))].map(name => ({ name, list: NGUOI_YEU.filter(p => p.ngay === name) }));
 choose($("#us .tabs"), chapters, c => show($("#us .grid"), c.list, c.name));
-show($("#me .grid"), ME, "Me");
+choose($("#me .tabs"), ME.map(m => ({ name: m.ten, list: m.anh })), m => show($("#me .grid"), m.list, m.name));
 show($("#flowers .grid"), HOA, "Flowers");
 choose($("#family .tabs"), [{ name: "All of us", list: GIA_DINH }, { name: "Tet 2026", list: TET }, { name: "The cats", list: MEO }], g => show($("#family .grid"), g.list, g.name));
 function friends(box, s) {
