@@ -47,7 +47,7 @@ const GIA_DINH = [
 ];
 
 const BAN_BE = [
-  { sem: "School days", loi: "Best friends since middle and high school. Love you guys, let's stay this silly forever!", muc: [
+  { sem: "Ma besties", loi: "Best friends since middle and high school. Love you guys, let's stay this silly forever!", muc: [
     { ten: "Birthday", anh: [
       { src: "photos/c23-sn-1.webp", ten: "Three of us, one cake", ngay: "", note: "" },
       { src: "photos/c23-sn-2.webp", ten: "Look at this cake", ngay: "", note: "" },

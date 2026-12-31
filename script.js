@@ -19,17 +19,25 @@ function tick() {
 }
 
 /* ===== PHOTOS ===== */
-function picture(p) {
-  const i = el("img");
+/* a photo, or a video when the file is .mp4 (big = inside the viewer) */
+function picture(p, big) {
+  const video = /\.mp4$|^data:video/.test(p.src), i = el(video ? "video" : "img");
   i.src = p.src;
-  i.alt = p.ten;
+  if (!video) i.alt = p.ten;
+  else {
+    i.playsInline = true;
+    i.preload = "metadata";
+    if (big) i.controls = i.autoplay = true; else i.muted = true;
+  }
   return i;
 }
 function show(grid, list) {
   grid.className = "grid" + (list.length === 1 ? " one" : list.length < 6 ? " few" : "");
   grid.replaceChildren(...list.map((p, n) => {
     const b = el("button", "card");
-    b.append(picture(p), el("span", "", p.ten));
+    const media = picture(p);
+    if (media.muted) b.classList.add("video");
+    b.append(media, el("span", "", p.ten));
     b.onclick = () => openBox(list, n);
     return b;
   }));
@@ -49,12 +57,15 @@ function choose(row, items, pick) {
 const chapters = [...new Set(NGUOI_YEU.map(p => p.ngay))].map(name => ({ name, list: NGUOI_YEU.filter(p => p.ngay === name) }));
 choose($("#us .tabs"), chapters, c => show($("#us .grid"), c.list));
 show($("#family .grid"), GIA_DINH);
-choose($("#friends .sets"), BAN_BE.map(s => ({ name: s.sem, s })), ({ s }) => {
-  $("#loi").textContent = s.loi;
-  choose($("#friends .tabs"), s.muc.map(m => ({ name: m.ten, list: m.anh })), m => {
-    show($("#friends .grid"), m.list);
+function friends(box, s) {
+  $(box + " .lead").textContent = s.loi;
+  choose($(box + " .tabs"), s.muc.map(m => ({ name: m.ten, list: m.anh })), m => {
+    show($(box + " .grid"), m.list);
   });
-});
+}
+/* the first group is the besties, the rest are the RMIT sems */
+friends("#besties", BAN_BE[0]);
+choose($("#rmit .sets"), BAN_BE.slice(1).map(s => ({ name: s.sem, s })), ({ s }) => friends("#rmit", s));
 $("#love").onclick = () => {
   const q = $("#love").getBoundingClientRect();
   burst(q.left + 32, q.top + q.height / 2, 60);
@@ -66,7 +77,7 @@ function openBox(list, n) {
   cur = list;
   at = (n + list.length) % list.length;
   $("#box-n").textContent = `${at + 1} / ${list.length}`;
-  $("#box-pic").replaceChildren(picture(list[at]));
+  $("#box-pic").replaceChildren(picture(list[at], true));
   $("#box-t").textContent = list[at].ten;
   $("#box-p").textContent = list[at].note;
   if (!$("#box").open) $("#box").showModal();
@@ -74,6 +85,7 @@ function openBox(list, n) {
 $("#prev").onclick = () => openBox(cur, at - 1);
 $("#next").onclick = () => openBox(cur, at + 1);
 $("#close").onclick = () => $("#box").close();
+$("#box").onclose = () => $("#box-pic").replaceChildren();
 $("#box").onclick = e => { if (e.target === $("#box")) $("#box").close(); };
 $("#box").onkeydown = e => { if (e.key === "ArrowLeft") $("#prev").click(); if (e.key === "ArrowRight") $("#next").click(); };
 
