@@ -414,6 +414,13 @@ const BAN_BE = [
       { src: "photos/thai-1.webp", r: 1.0, ten: "Laughing behind a hand", ngay: "", note: "" },
       { src: "photos/thai-2.webp", r: 1.0, ten: "The chef puts on a show", ngay: "", note: "" },
     ] },
+    { ten: "Hanging out", anh: [
+      { src: "photos/dichoi-1.webp", r: 1.0, ten: "Peace signs all around", ngay: "", note: "" },
+      { src: "photos/dichoi-2.webp", r: 1.0, ten: "Yellow walls, full bellies", ngay: "", note: "" },
+      { src: "photos/dichoi-3.webp", r: 1.0, ten: "Free noodle sample", ngay: "", note: "" },
+      { src: "photos/dichoi-4.webp", r: 1.0, ten: "Hugging the cutout", ngay: "", note: "" },
+      { src: "photos/dichoi-5.webp", r: 1.0, ten: "Red light, wet helmet", ngay: "", note: "" },
+    ] },
     { ten: "The whole class", anh: [
       { src: "photos/calop-1.webp", r: 0.56, ten: "The whole class, 6:13 pm", ngay: "", note: "" },
       { src: "photos/calop-2.webp", r: 0.56, ten: "One more to be safe", ngay: "", note: "" },
