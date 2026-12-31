@@ -168,7 +168,7 @@ function picture(p, big) {
 const phone = matchMedia("(max-width: 700px)"), shown = new Map();
 function show(grid, list, tag) {
   shown.set(grid, [list, tag]);
-  const count = Math.min(list.length, phone.matches ? 2 : list.length <= 6 ? 3 : 4);
+  const count = Math.min(list.length, phone.matches ? 2 : list.length <= 6 || list.length === 9 ? 3 : 4);
   const cols = Array.from({ length: count }, (_, k) => ({ box: el("div"), late: k % 2 * 0.2, high: 0 }));
   list.forEach((p, n) => {
     const b = el("button", "card pin"), bar = el("span", "bar"), media = picture(p);

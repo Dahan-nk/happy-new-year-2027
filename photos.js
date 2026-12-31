@@ -54,6 +54,10 @@ const GIA_DINH = [
   { src: "photos/nha-3.webp", r: 1.0, ten: "Cheek to cheek", ngay: "", note: "" },
   { src: "photos/nha-4.webp", r: 1.0, ten: "Up in a hot air balloon", ngay: "", note: "" },
   { src: "photos/nha-5.webp", r: 1.0, ten: "The explorers", ngay: "", note: "" },
+  { src: "photos/nha-toi-1.webp", r: 1.0, ten: "Setting up the rooftop", note: "" },
+  { src: "photos/nha-toi-2.webp", r: 1.0, ten: "Movie night on the roof", note: "" },
+  { src: "photos/nha-toi-3.webp", r: 1.0, ten: "Dinner in the garden", note: "" },
+  { src: "photos/nha-toi-4.webp", r: 1.0, ten: "Frying up snacks", note: "" }
 ];
 
 const BAN_BE = [
