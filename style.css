@@ -16,7 +16,9 @@ h1, h2, .big { font: 400 clamp(44px, 6vw, 80px)/1.05 Bangers, sans-serif; letter
 h1 { font-size: clamp(68px, 11vw, 168px); line-height: .98; color: var(--pink); }
 
 /* ===== MENU ===== */
-header { position: sticky; top: 0; z-index: 10; background: var(--cream); }
+header { position: sticky; top: 0; z-index: 10; background: var(--cream); display: flex; }
+#sound { flex: none; margin-left: auto; padding: 0 var(--pad) 0 16px; min-height: 52px; color: var(--grey); }
+#sound:hover { color: var(--pink); }
 nav { display: flex; gap: clamp(18px, 3vw, 36px); padding: 0 var(--pad); overflow-x: auto; scrollbar-width: none; }
 nav a { flex: none; line-height: 52px; color: var(--grey); text-decoration: none; }
 nav a:hover, nav a.on { color: var(--pink); }

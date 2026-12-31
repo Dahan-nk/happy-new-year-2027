@@ -2,6 +2,79 @@ const $ = s => document.querySelector(s);
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 
+/* ===== SOUNDS (made by the browser, no files, no music) ===== */
+let ac = null, sound = true;
+try { sound = localStorage.getItem("sound") !== "off"; } catch (e) {}
+/* the browser only allows sound after a first click, tap or key */
+function wake() {
+  if (!sound) return;
+  const A = window.AudioContext || window.webkitAudioContext;
+  if (!ac && A) ac = new A();
+  if (ac && ac.state !== "running") ac.resume().catch(() => {});
+}
+addEventListener("pointerdown", wake, true);
+addEventListener("pointerup", wake, true);
+addEventListener("keydown", wake, true);
+function out(when, long, loud) {
+  const v = ac.createGain();
+  v.gain.setValueAtTime(0.0001, when);
+  v.gain.exponentialRampToValueAtTime(loud, when + 0.006);
+  v.gain.exponentialRampToValueAtTime(0.0001, when + long);
+  v.connect(ac.destination);
+  return v;
+}
+/* one note: from and to are pitches in Hz */
+function note(from, to, long, loud, wait = 0, type = "sine") {
+  if (!sound || !ac) return;
+  const o = ac.createOscillator(), t = ac.currentTime + wait;
+  o.type = type;
+  o.frequency.setValueAtTime(from, t);
+  o.frequency.exponentialRampToValueAtTime(to, t + long);
+  o.connect(out(t, long, loud));
+  o.start(t);
+  o.stop(t + long);
+}
+/* a short hiss, for paper and breaking glass */
+function hiss(pitch, long, loud, wait = 0) {
+  if (!sound || !ac) return;
+  const b = ac.createBuffer(1, ac.sampleRate * long, ac.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  const s = ac.createBufferSource(), f = ac.createBiquadFilter(), t = ac.currentTime + wait;
+  s.buffer = b;
+  f.type = "bandpass";
+  f.frequency.value = pitch;
+  s.connect(f);
+  f.connect(out(t, long, loud));
+  s.start(t);
+}
+const SCALE = [523, 587, 659, 784, 880, 1047, 1175, 1319];
+const play = {
+  tap: () => note(520, 760, 0.09, 0.12),
+  open: () => { note(330, 660, 0.14, 0.14); hiss(2600, 0.12, 0.08); },
+  flip: () => hiss(3200, 0.13, 0.16),
+  close: () => note(600, 300, 0.13, 0.12),
+  tick: () => note(1900, 1300, 0.03, 0.07, 0, "square"),
+  hour: () => { note(1047, 1047, 0.7, 0.12); note(2094, 2094, 0.4, 0.04); },
+  love: () => [0, 2, 3, 5].forEach((k, i) => note(SCALE[k], SCALE[k], 0.45, 0.13, i * 0.08)),
+  crack: n => { hiss(1800 + n * 500, 0.16, 0.4); note(210, 70, 0.18, 0.25, 0, "triangle"); },
+  smash: () => { hiss(3400, 0.7, 0.4); for (let i = 0; i < 9; i++) note(1500 + Math.random() * 2200, 1200, 0.3, 0.05, i * 0.05); },
+  wish: n => { note(SCALE[n], SCALE[n], 0.8, 0.14); note(SCALE[n + 2], SCALE[n + 2], 0.8, 0.09, 0.09); },
+  pop: () => { hiss(900, 0.14, 0.2); note(260, 90, 0.16, 0.14); }
+};
+function showSound() {
+  $("#sound").textContent = sound ? "Sound on" : "Sound off";
+  $("#sound").setAttribute("aria-pressed", sound);
+}
+$("#sound").onclick = () => {
+  sound = !sound;
+  try { localStorage.setItem("sound", sound ? "on" : "off"); } catch (e) {}
+  showSound();
+  wake();
+  play.tap();
+};
+showSound();
+document.querySelectorAll("nav a").forEach(a => a.addEventListener("click", play.tap));
+
 /* ===== REAL CLOCK + COUNTDOWN ===== */
 const NEW_YEAR = new Date(2027, 0, 1);
 let waiting = Date.now() < NEW_YEAR;
@@ -18,7 +91,14 @@ function clock() {
 }
 
 /* drag a hand to turn it, the other one follows; 3 seconds after letting go it goes back to the real time */
-let last = null, speed = 0, back;
+let last = null, speed = 0, back, notch = 0;
+/* a tick for every 5 minutes turned, a bell when passing a full hour */
+function turned(t) {
+  const now = Math.floor(t / 5);
+  if (now === notch) return;
+  if (Math.floor(now / 12) !== Math.floor(notch / 12)) play.hour(); else play.tick();
+  notch = now;
+}
 const dial = $("#dial");
 const gap = (a, b) => ((a - b) % 360 + 540) % 360 - 180;
 function polar(e) {
@@ -38,6 +118,7 @@ dial.onpointerdown = e => {
   const minute = p.far > 0.62 || Math.abs(gap(p.deg, t * 6)) <= Math.abs(gap(p.deg, t / 2));
   speed = minute ? 1 / 6 : 2; /* minutes for each degree */
   last = p.deg;
+  notch = Math.floor(t / 5);
   clearTimeout(back);
   dial.setPointerCapture(e.pointerId);
   dial.classList.add("drag");
@@ -47,15 +128,16 @@ dial.onpointermove = e => {
   const p = polar(e);
   extra += gap(p.deg, last) * speed;
   last = p.deg;
-  clock();
+  turned(clock());
 };
 dial.onpointerup = dial.onpointercancel = () => { last = null; dial.classList.remove("drag"); goBack(); };
 dial.onkeydown = e => {
   const by = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5 }[e.key];
   if (!by) return;
   e.preventDefault();
+  notch = Math.floor(clock() / 5);
   extra += by;
-  clock();
+  turned(clock());
   goBack();
 };
 
@@ -89,7 +171,7 @@ function show(grid, list) {
     const media = picture(p);
     if (media.muted) b.classList.add("video");
     b.append(media, el("span", "", p.ten));
-    b.onclick = () => openBox(list, n);
+    b.onclick = () => { play.open(); openBox(list, n); };
     return b;
   }));
 }
@@ -97,7 +179,8 @@ function show(grid, list) {
 function choose(row, items, pick) {
   row.replaceChildren(...items.map(it => {
     const b = el("button", "", it.name);
-    b.onclick = () => {
+    b.onclick = e => {
+      if (e) play.tap(); /* silent when the page opens the first one */
       for (const o of row.children) o.setAttribute("aria-pressed", o === b);
       pick(it);
     };
@@ -118,6 +201,7 @@ function friends(box, s) {
 friends("#besties", BAN_BE[0]);
 choose($("#rmit .sets"), BAN_BE.slice(1).map(s => ({ name: s.sem, s })), ({ s }) => friends("#rmit", s));
 $("#love").onclick = () => {
+  play.love();
   const q = $("#love").getBoundingClientRect();
   burst(q.left + 32, q.top + q.height / 2, 60);
 };
@@ -133,10 +217,10 @@ function openBox(list, n) {
   $("#box-p").textContent = list[at].note;
   if (!$("#box").open) $("#box").showModal();
 }
-$("#prev").onclick = () => openBox(cur, at - 1);
-$("#next").onclick = () => openBox(cur, at + 1);
+$("#prev").onclick = () => { play.flip(); openBox(cur, at - 1); };
+$("#next").onclick = () => { play.flip(); openBox(cur, at + 1); };
 $("#close").onclick = () => $("#box").close();
-$("#box").onclose = () => $("#box-pic").replaceChildren();
+$("#box").onclose = () => { play.close(); $("#box-pic").replaceChildren(); };
 $("#box").onclick = e => { if (e.target === $("#box")) $("#box").close(); };
 $("#box").onkeydown = e => { if (e.key === "ArrowLeft") $("#prev").click(); if (e.key === "ArrowRight") $("#next").click(); };
 
@@ -144,9 +228,10 @@ $("#box").onkeydown = e => { if (e.key === "ArrowLeft") $("#prev").click(); if (
 let hits = 0;
 $("#sky").onclick = () => {
   if (++hits > 3) return;
+  play.crack(hits);
   $("#sky").style.setProperty("--c", [0, 16, 36, 100][hits] + "%");
   $("#hint").textContent = hits < 3 ? `${3 - hits} more to go` : "";
-  if (hits === 3) setTimeout(() => { $("#goodbye").classList.add("broken"); party(4); }, 450);
+  if (hits === 3) setTimeout(() => { $("#goodbye").classList.add("broken"); play.smash(); party(4); }, 450);
 };
 
 /* ===== WISHES ===== */
@@ -155,6 +240,7 @@ DIEU_UOC.forEach((text, n) => {
   b.setAttribute("aria-label", `Wish ${n + 1}`);
   b.innerHTML = '<img src="img/star5.webp" alt="">';
   b.onclick = () => {
+    play.wish(n);
     for (const o of $("#stars").children) o.classList.toggle("on", o === b);
     $("#wish").textContent = text;
   };
@@ -191,7 +277,10 @@ function draw() {
   if (bits.length) requestAnimationFrame(draw); else running = false;
 }
 function party(n) {
-  for (let i = 0; i < n; i++) setTimeout(() => burst(innerWidth * (0.15 + Math.random() * 0.7), innerHeight * (0.2 + Math.random() * 0.35), 60), i * 380);
+  for (let i = 0; i < n; i++) setTimeout(() => {
+    play.pop();
+    burst(innerWidth * (0.15 + Math.random() * 0.7), innerHeight * (0.2 + Math.random() * 0.35), 60);
+  }, i * 380);
 }
 
 /* ===== MENU: highlight current section ===== */
