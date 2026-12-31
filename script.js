@@ -1,0 +1,145 @@
+const $ = s => document.querySelector(s);
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+
+/* ===== REAL CLOCK + COUNTDOWN ===== */
+const NEW_YEAR = new Date(2027, 0, 1);
+let waiting = Date.now() < NEW_YEAR;
+function tick() {
+  const d = new Date(), m = d.getMinutes() + d.getSeconds() / 60;
+  /* original drawing: hour hand points to 12, minute hand to 3 */
+  $("#hh").style.transform = `rotate(${(d.getHours() % 12) * 30 + m / 2}deg)`;
+  $("#mh").style.transform = `rotate(${m * 6 - 90}deg)`;
+  const left = Math.ceil((NEW_YEAR - d) / 1000), p = n => String(n).padStart(2, "0");
+  if (left > 0) $("#count").textContent = `${p(Math.floor(left / 3600))}:${p(Math.floor(left / 60) % 60)}:${p(left % 60)} to go`;
+  else {
+    $("#count").textContent = "Hello, new year.";
+    if (waiting) { waiting = false; party(6); }
+  }
+}
+
+/* ===== PHOTOS ===== */
+function picture(p) {
+  const i = el("img");
+  i.src = p.src;
+  i.alt = p.ten;
+  return i;
+}
+function show(grid, list) {
+  grid.className = "grid" + (list.length === 1 ? " one" : list.length < 6 ? " few" : "");
+  grid.replaceChildren(...list.map((p, n) => {
+    const b = el("button", "card");
+    b.append(picture(p), el("span", "", p.ten));
+    b.onclick = () => openBox(list, n);
+    return b;
+  }));
+}
+/* a row of buttons where one is selected; opens the first one */
+function choose(row, items, pick) {
+  row.replaceChildren(...items.map(it => {
+    const b = el("button", "", it.name);
+    b.onclick = () => {
+      for (const o of row.children) o.setAttribute("aria-pressed", o === b);
+      pick(it);
+    };
+    return b;
+  }));
+  row.firstChild.onclick();
+}
+const chapters = [...new Set(NGUOI_YEU.map(p => p.ngay))].map(name => ({ name, list: NGUOI_YEU.filter(p => p.ngay === name) }));
+choose($("#us .tabs"), chapters, c => show($("#us .grid"), c.list));
+show($("#family .grid"), GIA_DINH);
+choose($("#friends .sets"), BAN_BE.map(s => ({ name: s.sem, s })), ({ s }) => {
+  $("#loi").textContent = s.loi;
+  choose($("#friends .tabs"), s.muc.map(m => ({ name: m.ten, list: m.anh })), m => {
+    show($("#friends .grid"), m.list);
+  });
+});
+$("#love").onclick = () => {
+  const q = $("#love").getBoundingClientRect();
+  burst(q.left + 32, q.top + q.height / 2, 60);
+};
+
+/* ===== PHOTO VIEWER ===== */
+let cur = [], at = 0;
+function openBox(list, n) {
+  cur = list;
+  at = (n + list.length) % list.length;
+  $("#box-n").textContent = `${at + 1} / ${list.length}`;
+  $("#box-pic").replaceChildren(picture(list[at]));
+  $("#box-t").textContent = list[at].ten;
+  $("#box-p").textContent = list[at].note;
+  if (!$("#box").open) $("#box").showModal();
+}
+$("#prev").onclick = () => openBox(cur, at - 1);
+$("#next").onclick = () => openBox(cur, at + 1);
+$("#close").onclick = () => $("#box").close();
+$("#box").onclick = e => { if (e.target === $("#box")) $("#box").close(); };
+$("#box").onkeydown = e => { if (e.key === "ArrowLeft") $("#prev").click(); if (e.key === "ArrowRight") $("#next").click(); };
+
+/* ===== BREAK THE SKY ===== */
+let hits = 0;
+$("#sky").onclick = () => {
+  if (++hits > 3) return;
+  $("#sky").style.setProperty("--c", [0, 16, 36, 100][hits] + "%");
+  $("#hint").textContent = hits < 3 ? `${3 - hits} more to go` : "";
+  if (hits === 3) setTimeout(() => { $("#goodbye").classList.add("broken"); party(4); }, 450);
+};
+
+/* ===== WISHES ===== */
+DIEU_UOC.forEach((text, n) => {
+  const b = el("button");
+  b.setAttribute("aria-label", `Wish ${n + 1}`);
+  b.innerHTML = '<img src="img/star5.webp" alt="">';
+  b.onclick = () => {
+    for (const o of $("#stars").children) o.classList.toggle("on", o === b);
+    $("#wish").textContent = text;
+  };
+  $("#stars").append(b);
+});
+
+/* ===== STAR CONFETTI (requestAnimationFrame) ===== */
+const cv = $("#fx"), g = cv.getContext("2d");
+let bits = [], running = false;
+function burst(x, y, n) {
+  if (calm) return;
+  if (!running) { cv.width = innerWidth; cv.height = innerHeight; }
+  const colors = ["#f94ea9", "#e7f069", "#fff0d8", "#70b9f5", "#ffd97a"];
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * 6.28, v = 2 + Math.random() * 7;
+    bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2, s: 4 + Math.random() * 9, r: a, t: 1, c: colors[i % 5] });
+  }
+  if (!running) { running = true; requestAnimationFrame(draw); }
+}
+function draw() {
+  g.clearRect(0, 0, cv.width, cv.height);
+  bits = bits.filter(b => b.t > 0);
+  for (const b of bits) {
+    b.x += b.vx; b.y += b.vy; b.vx *= 0.98; b.vy = b.vy * 0.98 + 0.11; b.r += 0.06; b.t -= 0.012;
+    g.globalAlpha = Math.max(b.t, 0);
+    g.fillStyle = b.c;
+    g.beginPath();
+    for (let k = 0; k < 8; k++) {
+      const q = k % 2 ? b.s * 0.32 : b.s, a = b.r + k * Math.PI / 4;
+      g.lineTo(b.x + Math.cos(a) * q, b.y + Math.sin(a) * q);
+    }
+    g.fill();
+  }
+  if (bits.length) requestAnimationFrame(draw); else running = false;
+}
+function party(n) {
+  for (let i = 0; i < n; i++) setTimeout(() => burst(innerWidth * (0.15 + Math.random() * 0.7), innerHeight * (0.2 + Math.random() * 0.35), 60), i * 380);
+}
+
+/* ===== MENU: highlight current section ===== */
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) document.querySelectorAll("nav a").forEach(a => {
+    const on = a.hash === "#" + e.target.id;
+    a.classList.toggle("on", on);
+    if (on) $("nav").scrollTo({ left: a.offsetLeft - 60, behavior: "smooth" });
+  });
+}), { rootMargin: "-50% 0px -50% 0px" });
+document.querySelectorAll("section").forEach(s => spy.observe(s));
+
+tick();
+setInterval(tick, 1000);

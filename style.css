@@ -1,0 +1,95 @@
+/* ===== FONT ===== */
+@font-face { font-family: Bangers; src: url(font/bangers-latin-400-normal.woff2); }
+@font-face { font-family: "Be Vietnam Pro"; font-weight: 400; src: url(font/be-vietnam-pro-latin-400-normal.woff2); }
+@font-face { font-family: "Be Vietnam Pro"; font-weight: 600; src: url(font/be-vietnam-pro-latin-600-normal.woff2); }
+
+/* ===== COLORS (from dahan.com) ===== */
+:root { --pink: #f94ea9; --soft: #ffe3f1; --cream: #fffaf0; --navy: #19134f; --grey: #5d5985; --pad: clamp(20px, 6vw, 96px); color-scheme: light; }
+
+* { box-sizing: border-box; margin: 0; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 56px; }
+body { background: var(--cream); color: var(--navy); font: 17px/1.55 "Be Vietnam Pro", system-ui, sans-serif; overflow-x: clip; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0; }
+:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+h1, h2, .big { font: 400 clamp(44px, 6vw, 80px)/1.05 Bangers, sans-serif; letter-spacing: .02em; }
+h1 { font-size: clamp(68px, 11vw, 168px); line-height: .98; color: var(--pink); }
+
+/* ===== MENU ===== */
+header { position: sticky; top: 0; z-index: 10; background: var(--cream); }
+nav { display: flex; gap: clamp(18px, 3vw, 36px); padding: 0 var(--pad); overflow-x: auto; scrollbar-width: none; }
+nav a { flex: none; line-height: 52px; color: var(--grey); text-decoration: none; }
+nav a:hover, nav a.on { color: var(--pink); }
+
+/* ===== START ===== */
+#start { min-height: calc(100svh - 52px); display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 24px; padding: 0 var(--pad) 40px; }
+#count { margin-top: 24px; font-size: 20px; color: var(--grey); font-variant-numeric: tabular-nums; }
+.scene { position: relative; align-self: stretch; overflow: hidden; }
+.clock { position: absolute; left: 0; bottom: 24%; width: min(62%, 34svh); }
+.clock .hand { position: absolute; inset: 0; transform-origin: 50.15% 75.17%; }
+.girl { position: absolute; right: 0; bottom: 0; width: min(56%, 38svh); aspect-ratio: 360/420; }
+.girl img { position: absolute; inset: 0; width: 100%; }
+
+/* ===== PHOTO ALBUMS ===== */
+.album { padding: clamp(64px, 9vw, 120px) var(--pad) 0; }
+.lead { max-width: 56ch; margin-top: 12px; color: var(--grey); }
+.tabs, .sets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.tabs button { padding: 7px 16px; min-height: 40px; border-radius: 99px; }
+.tabs button:hover { background: var(--soft); }
+.tabs [aria-pressed=true] { background: var(--pink); color: var(--navy); font-weight: 600; }
+.sets { gap: 6px 28px; }
+.sets button { min-height: 44px; font-weight: 600; font-size: 20px; color: var(--grey); border-bottom: 3px solid transparent; }
+.sets [aria-pressed=true] { color: var(--navy); border-color: var(--pink); }
+.grid { columns: 4 240px; column-gap: 20px; margin-top: 28px; }
+.grid.few { columns: 3 240px; }
+.grid.one { columns: 1; max-width: 860px; }
+.card { display: block; width: 100%; break-inside: avoid; margin-bottom: 24px; text-align: left; }
+.card img { width: 100%; border-radius: 10px; transition: opacity .2s; }
+.card:hover img { opacity: .88; }
+.card span { display: block; margin-top: 8px; font-size: 15px; line-height: 1.4; color: var(--grey); }
+#love { display: flex; align-items: center; gap: 16px; margin: 40px auto 0; font: 400 clamp(32px, 4vw, 52px)/1.1 Bangers, sans-serif; letter-spacing: .02em; }
+#love img { width: 64px; transition: transform .2s; }
+#love:hover img { transform: scale(1.12); }
+
+/* ===== BREAK THE SKY ===== */
+#goodbye { position: relative; height: 100svh; margin-top: clamp(64px, 9vw, 120px); overflow: hidden; }
+.gold { width: 100%; height: 100%; object-fit: cover; }
+.hello { position: absolute; top: 9%; left: 0; right: 0; text-align: center; }
+#sky { position: absolute; inset: 0; width: 100%; background: var(--navy); color: var(--cream); display: grid; place-content: center; justify-items: center; gap: 12px; transition: opacity .7s, visibility .7s; }
+#sky > span { position: relative; }
+.cracks { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: circle(var(--c, 0%) at 50% 45%); transition: clip-path .4s; }
+.broken #sky { opacity: 0; visibility: hidden; }
+
+/* ===== WISHES ===== */
+#wishes { padding: clamp(64px, 9vw, 120px) var(--pad); text-align: center; }
+#stars { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 32px 0 24px; }
+#stars button { width: 84px; padding: 8px; opacity: .55; transition: opacity .2s, transform .2s; }
+#stars button:hover, #stars .on { opacity: 1; transform: scale(1.1); }
+#wish { font-size: clamp(19px, 2vw, 24px); min-height: 3em; }
+
+/* ===== PHOTO VIEWER ===== */
+dialog { margin: auto; border: 0; border-radius: 14px; padding: 16px; background: var(--cream); color: var(--navy); width: fit-content; max-width: min(94vw, 900px); }
+dialog:focus-visible { outline: none; }
+dialog::backdrop { background: #19134fd9; }
+#box-pic img { max-height: 70svh; width: auto; margin: auto; border-radius: 8px; }
+#box-t { margin-top: 12px; font-weight: 600; }
+#box-p { color: var(--grey); }
+.row { display: flex; align-items: center; gap: 18px; margin-top: 8px; }
+.row button { min-height: 44px; padding: 0 6px; font-weight: 600; }
+.row button:hover { color: var(--pink); }
+#close { margin-left: auto; }
+#box-n { color: var(--grey); }
+#fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 30; }
+
+/* ===== PHONE ===== */
+@media (max-width: 700px) {
+  #start { grid-template-columns: 1fr; grid-template-rows: 1fr auto; padding-bottom: 32px; }
+  .scene { order: -1; }
+  .hello { top: 21%; }
+  .grid, .grid.few { columns: 2; column-gap: 12px; }
+  .grid.one { columns: 1; }
+  .card { margin-bottom: 18px; }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); }
+  .tabs button { flex: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }

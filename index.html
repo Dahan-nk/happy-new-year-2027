@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Happy New Year 2027</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#us">Us</a>
+    <a href="#family">Family</a>
+    <a href="#friends">Friends</a>
+    <a href="#goodbye">Goodbye 2026</a>
+    <a href="#wishes">Wishes</a>
+  </nav>
+</header>
+
+<main>
+<!-- START -->
+<section id="start">
+  <div>
+    <h1>Happy<br>New Year<br>2027</h1>
+    <p id="count" role="timer"></p>
+  </div>
+  <div class="scene">
+    <div class="clock">
+      <img src="img/clock.webp" alt="Pocket watch showing the real time">
+      <img class="hand" id="hh" src="img/clock-hand-hour.webp" alt="">
+      <img class="hand" id="mh" src="img/clock-hand-minute.webp" alt="">
+    </div>
+    <div class="girl">
+      <img src="img/girl2-head-back.webp" alt="">
+      <img src="img/girl2-body.webp" alt="Girl watching the clock">
+      <img src="img/girl2-head-front.webp" alt="">
+      <img src="img/girl2-eyes.webp" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- US -->
+<section id="us" class="album">
+  <h2>You and me</h2>
+  <p class="lead">Thank you for being here all year. Let's keep holding hands through 2027.</p>
+  <div class="tabs"></div>
+  <div class="grid"></div>
+</section>
+
+<!-- FAMILY -->
+<section id="family" class="album">
+  <h2>My family</h2>
+  <p class="lead">Thank you for always being home. Here's to good health and many more trips this year.</p>
+  <div class="grid"></div>
+</section>
+
+<!-- FRIENDS -->
+<section id="friends" class="album">
+  <h2>Best friends</h2>
+  <div class="sets"></div>
+  <p class="lead" id="loi" aria-live="polite"></p>
+  <div class="tabs"></div>
+  <div class="grid"></div>
+  <button id="love"><img src="img/heart.webp" alt=""><span>Thank you guys!</span></button>
+</section>
+
+<!-- GOODBYE 2026 -->
+<section id="goodbye">
+  <img class="gold" src="img/gold.webp" alt="Girl standing among golden clouds as the sky breaks open">
+  <h2 class="hello">Hello 2027!</h2>
+  <button id="sky">
+    <img class="cracks" src="img/cracks.webp" alt="">
+    <span class="big">Goodbye 2026</span>
+    <span id="hint">Tap the sky 3 times</span>
+  </button>
+</section>
+
+<!-- WISHES -->
+<section id="wishes">
+  <h2>Pick a wish</h2>
+  <div id="stars"></div>
+  <p id="wish" aria-live="polite">Tap any star.</p>
+</section>
+</main>
+
+<!-- PHOTO VIEWER -->
+<dialog id="box" autofocus aria-label="Photo viewer">
+  <div id="box-pic"></div>
+  <p id="box-t"></p>
+  <p id="box-p"></p>
+  <div class="row"><button id="prev">Back</button><span id="box-n"></span><button id="next">Next</button><button id="close">Close</button></div>
+</dialog>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script src="photos.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
